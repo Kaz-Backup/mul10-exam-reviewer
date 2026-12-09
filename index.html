@@ -94,6 +94,37 @@
     .page-switch a:hover { border-color: #777968; background: #25261f; }
     .page-switch a[aria-current="page"] { border-color: #66694f; color: var(--accent); }
 
+    .round-setup {
+      margin-top: 30px;
+      padding: 22px;
+      border: 1px solid #35362f;
+      border-radius: 18px;
+      background: #151612;
+    }
+    .round-setup h2 { margin: 0 0 7px; font-size: 19px; letter-spacing: -.025em; }
+    .setup-description { margin: 0 0 20px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .category-label {
+      display: block;
+      margin-bottom: 8px;
+      color: #c7c5ba;
+      font-size: 12px;
+      font-weight: 650;
+    }
+    .category-select {
+      width: 100%;
+      min-height: 46px;
+      padding: 0 12px;
+      border: 1px solid #414239;
+      border-radius: 10px;
+      background: #20211c;
+      color: #f3f0e8;
+      font: inherit;
+      font-size: 14px;
+    }
+    .category-select:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+    .start-button { margin-top: 14px; min-height: 52px; font-size: 14px; }
+    .start-button:disabled { opacity: .5; cursor: not-allowed; }
+
     .progress-block { margin-top: 30px; }
     .progress-label { margin-bottom: 10px; color: #c7c5ba; font-size: 12px; }
     .progress-label span:last-child { color: var(--muted); }
@@ -217,7 +248,7 @@
     <header>
       <div class="topline">
         <p class="eyebrow">Listening practice</p>
-        <span class="round-pill" id="round-label">ROUND 1</span>
+        <span class="round-pill" id="round-label">CHOOSE ROUND</span>
       </div>
       <h1 id="page-title">Philippine Indigenous Music</h1>
       <p class="subtitle">Listen closely. Name what you hear.</p>
@@ -227,46 +258,62 @@
       </nav>
     </header>
 
-    <section class="progress-block" aria-label="Round progress">
-      <div class="progress-label">
-        <span id="track-count">Loading tracks…</span>
-        <span id="remaining-count"></span>
-      </div>
-      <div class="progress-track" role="progressbar" aria-label="Tracks completed" aria-valuemin="0" aria-valuemax="39" aria-valuenow="0" id="progress-bar">
-        <div class="progress-fill" id="progress-fill"></div>
-      </div>
+    <section class="round-setup" id="round-setup" aria-labelledby="setup-title">
+      <h2 id="setup-title">Choose your category</h2>
+      <p class="setup-description">Focus on a category or practice with all tracks. You can choose again before each new round.</p>
+      <label class="category-label" for="category-select">Track category</label>
+      <select class="category-select" id="category-select">
+        <option value="all">All tracks</option>
+        <option value="kulintangan">Kulintangan</option>
+        <option value="songs">Songs</option>
+        <option value="chordophones">Chordophones</option>
+        <option value="aerophones">Aerophones</option>
+      </select>
+      <button class="play-button start-button" id="start-round-button" type="button" disabled>Loading tracks…</button>
+      <p class="status" id="setup-status" aria-live="polite"></p>
     </section>
 
-    <section class="player" aria-label="Audio quiz">
-      <span class="player-label">Track <span id="position">1</span> · identify the sound</span>
-      <button class="play-button" id="play-button" type="button" disabled>
-        <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.8c0-.8.9-1.3 1.6-.9l10.1 6.2a1 1 0 0 1 0 1.7L9.6 19a1.1 1.1 0 0 1-1.6-.9V5.8Z"/></svg>
-        <span id="play-label">Loading audio…</span>
-      </button>
-      <audio id="audio" preload="none"></audio>
-      <div class="study-actions">
-        <button class="secondary-button" id="hint-button" type="button" aria-expanded="false">Hint</button>
-        <button class="secondary-button" id="answer-button" type="button" aria-expanded="false">Answer</button>
-      </div>
-      <div class="reveal" id="hint-panel" aria-live="polite">
-        <p class="reveal-label">Memory trigger</p>
-        <p class="reveal-content" id="hint-text"></p>
-      </div>
-      <div class="reveal" id="answer-panel" aria-live="polite">
-        <div class="answer-grid">
-          <div class="answer-item"><p class="reveal-label">Group</p><p class="reveal-content" id="answer-group"></p></div>
-          <div class="answer-item"><p class="reveal-label">Instrument / Song Title</p><p class="reveal-content" id="answer-title"></p></div>
-          <div class="answer-item"><p class="reveal-label">English Translation</p><p class="reveal-content" id="answer-translation"></p></div>
+    <div id="quiz-content" hidden>
+      <section class="progress-block" aria-label="Round progress">
+        <div class="progress-label">
+          <span id="track-count">Loading tracks…</span>
+          <span id="remaining-count"></span>
         </div>
-      </div>
-    </section>
+        <div class="progress-track" role="progressbar" aria-label="Tracks completed" aria-valuemin="0" aria-valuemax="39" aria-valuenow="0" id="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </section>
+      <section class="player" aria-label="Audio quiz">
+        <span class="player-label">Track <span id="position">1</span> · identify the sound</span>
+        <button class="play-button" id="play-button" type="button" disabled>
+          <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.8c0-.8.9-1.3 1.6-.9l10.1 6.2a1 1 0 0 1 0 1.7L9.6 19a1.1 1.1 0 0 1-1.6-.9V5.8Z"/></svg>
+          <span id="play-label">Loading audio…</span>
+        </button>
+        <audio id="audio" preload="none"></audio>
+        <div class="study-actions">
+          <button class="secondary-button" id="hint-button" type="button" aria-expanded="false">Hint</button>
+          <button class="secondary-button" id="answer-button" type="button" aria-expanded="false">Answer</button>
+        </div>
+        <div class="reveal" id="hint-panel" aria-live="polite">
+          <p class="reveal-label">Memory trigger</p>
+          <p class="reveal-content" id="hint-text"></p>
+        </div>
+        <div class="reveal" id="answer-panel" aria-live="polite">
+          <div class="answer-grid">
+            <div class="answer-item"><p class="reveal-label">Group</p><p class="reveal-content" id="answer-group"></p></div>
+            <div class="answer-item"><p class="reveal-label">Instrument / Song Title</p><p class="reveal-content" id="answer-title"></p></div>
+            <div class="answer-item"><p class="reveal-label">English Translation</p><p class="reveal-content" id="answer-translation"></p></div>
+          </div>
+        </div>
+      </section>
 
-    <nav class="navigation" aria-label="Track navigation">
-      <button class="nav-button" id="prev-button" type="button" disabled>← PREV</button>
-      <button class="restart-button" id="restart-button" type="button">↻ NEW ROUND</button>
-      <button class="nav-button" id="next-button" type="button" disabled>NEXT →</button>
-    </nav>
-    <p class="status" id="status" aria-live="polite"></p>
+      <nav class="navigation" aria-label="Track navigation">
+        <button class="nav-button" id="prev-button" type="button" disabled>← PREV</button>
+        <button class="restart-button" id="restart-button" type="button">↻ NEW ROUND</button>
+        <button class="nav-button" id="next-button" type="button" disabled>NEXT →</button>
+      </nav>
+      <p class="status" id="status" aria-live="polite"></p>
+    </div>
   </main>
 
   <script type="module">
@@ -275,6 +322,11 @@
     const audio = document.querySelector("#audio");
     const playButton = document.querySelector("#play-button");
     const playLabel = document.querySelector("#play-label");
+    const roundSetup = document.querySelector("#round-setup");
+    const quizContent = document.querySelector("#quiz-content");
+    const categorySelect = document.querySelector("#category-select");
+    const startRoundButton = document.querySelector("#start-round-button");
+    const setupStatus = document.querySelector("#setup-status");
     const trackCount = document.querySelector("#track-count");
     const progressFill = document.querySelector("#progress-fill");
     const progressBar = document.querySelector("#progress-bar");
@@ -285,9 +337,16 @@
     const answerButton = document.querySelector("#answer-button");
 
     let tracks = [];
-    let order = [];
+    let roundTracks = [];
     let position = 0;
-    let round = 1;
+    let round = 0;
+
+    const categoryTracks = {
+      kulintangan: new Set([1, 2, 7, 8, 9, 30, 31]),
+      songs: new Set([20, 21, 22, 23, 24, 25, 26, 27, 28, 38, 39]),
+      chordophones: new Set([14, 34, 35, 36, 37, 38]),
+      aerophones: new Set([11, 12, 13])
+    };
 
     function shuffle(items) {
       const shuffled = [...items];
@@ -304,7 +363,7 @@
     }
 
     function renderTrack() {
-      const track = tracks[order[position]];
+      const track = roundTracks[position];
       if (!track) return;
 
       audio.pause();
@@ -315,13 +374,13 @@
       status.textContent = "";
       status.classList.remove("error");
       document.querySelector("#position").textContent = String(position + 1);
-      trackCount.textContent = `Track ${position + 1} of ${tracks.length}`;
-      document.querySelector("#remaining-count").textContent = `${tracks.length - position - 1} remaining`;
-      progressFill.style.width = `${((position + 1) / tracks.length) * 100}%`;
-      progressBar.setAttribute("aria-valuemax", String(tracks.length));
+      trackCount.textContent = `Track ${position + 1} of ${roundTracks.length}`;
+      document.querySelector("#remaining-count").textContent = `${roundTracks.length - position - 1} remaining`;
+      progressFill.style.width = `${((position + 1) / roundTracks.length) * 100}%`;
+      progressBar.setAttribute("aria-valuemax", String(roundTracks.length));
       progressBar.setAttribute("aria-valuenow", String(position + 1));
       document.querySelector("#prev-button").disabled = position === 0;
-      document.querySelector("#next-button").disabled = position === tracks.length - 1;
+      document.querySelector("#next-button").disabled = position === roundTracks.length - 1;
       setReveal(hintPanel, hintButton, false);
       setReveal(answerPanel, answerButton, false);
       document.querySelector("#hint-text").textContent = track["Memory Trigger"] || "No memory trigger provided.";
@@ -331,11 +390,34 @@
     }
 
     function startRound() {
-      order = shuffle(tracks.map((_, index) => index));
+      const category = categorySelect.value;
+      const selectedTracks = category === "all"
+        ? tracks
+        : tracks.filter(track => categoryTracks[category].has(Number(track["Track No."])));
+      if (!selectedTracks.length) {
+        setupStatus.textContent = "No tracks are available for this category.";
+        setupStatus.classList.add("error");
+        return;
+      }
+
+      roundTracks = shuffle(selectedTracks);
       position = 0;
       round += 1;
-      document.querySelector("#round-label").textContent = `ROUND ${round}`;
+      const categoryLabel = categorySelect.selectedOptions[0].textContent.toUpperCase();
+      document.querySelector("#round-label").textContent = `ROUND ${round} · ${categoryLabel}`;
+      setupStatus.textContent = "";
+      setupStatus.classList.remove("error");
+      roundSetup.hidden = true;
+      quizContent.hidden = false;
       renderTrack();
+    }
+
+    function showRoundSetup() {
+      audio.pause();
+      playLabel.textContent = "Play track";
+      status.textContent = "";
+      roundSetup.hidden = false;
+      quizContent.hidden = true;
     }
 
     playButton.addEventListener("click", async () => {
@@ -372,22 +454,22 @@
       if (position > 0) { position -= 1; renderTrack(); }
     });
     document.querySelector("#next-button").addEventListener("click", () => {
-      if (position < tracks.length - 1) { position += 1; renderTrack(); }
+      if (position < roundTracks.length - 1) { position += 1; renderTrack(); }
     });
-    document.querySelector("#restart-button").addEventListener("click", startRound);
+    document.querySelector("#restart-button").addEventListener("click", showRoundSetup);
+    startRoundButton.addEventListener("click", startRound);
 
     loadTracks()
       .then(loadedTracks => {
         tracks = loadedTracks;
-        round = 0;
-        startRound();
+        startRoundButton.disabled = false;
+        startRoundButton.textContent = "Start round";
+        setupStatus.textContent = `${tracks.length} tracks available`;
       })
       .catch(error => {
-        playButton.disabled = true;
-        playLabel.textContent = "Tracks unavailable";
-        trackCount.textContent = "Unable to start quiz";
-        status.textContent = error.message;
-        status.classList.add("error");
+        startRoundButton.disabled = true;
+        setupStatus.textContent = error.message;
+        setupStatus.classList.add("error");
       });
   </script>
 </body>
