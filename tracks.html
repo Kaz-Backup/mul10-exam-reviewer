@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11120f">
+  <title>Track Library — Philippine Indigenous Music</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #11120f;
+      color: #f3f0e8;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      --muted: #918f86;
+      --line: #34352f;
+      --accent: #d7ed82;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      height: 100vh;
+      height: 100dvh;
+      margin: 0;
+      overflow: hidden;
+      padding: clamp(20px, 5vw, 56px) 18px;
+      background: radial-gradient(ellipse at 50% 0%, #27291d 0, transparent 48%), #11120f;
+    }
+
+    .library {
+      display: flex;
+      width: min(100%, 1240px);
+      height: 100%;
+      min-height: 0;
+      flex-direction: column;
+      margin: 0 auto;
+    }
+    .topline { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .eyebrow {
+      margin: 0;
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .page-switch { display: flex; gap: 8px; }
+    .page-switch a {
+      padding: 9px 12px;
+      border: 1px solid #414239;
+      border-radius: 9px;
+      color: #c9c7bc;
+      font-size: 12px;
+      font-weight: 650;
+      text-decoration: none;
+    }
+    .page-switch a:hover { border-color: #777968; background: #25261f; }
+    .page-switch a[aria-current="page"] { border-color: #66694f; color: var(--accent); }
+    h1 { margin: 32px 0 7px; font-size: clamp(28px, 5vw, 40px); letter-spacing: -.045em; }
+    .subtitle { margin: 0; color: var(--muted); font-size: 14px; }
+    .table-card {
+      display: flex;
+      min-height: 0;
+      flex: 1;
+      flex-direction: column;
+      margin-top: 28px;
+      overflow: hidden;
+      border: 1px solid #393a32;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #1d1e19, #181915 72%);
+      box-shadow: 0 24px 70px #0006, inset 0 1px #ffffff08;
+    }
+    .table-meta { display: flex; justify-content: space-between; gap: 15px; padding: 17px 20px; color: #c7c5ba; font-size: 12px; }
+    .table-meta span:last-child { color: var(--muted); }
+    .table-scroll { min-height: 0; flex: 1; overflow: auto; }
+    table { width: 100%; min-width: 880px; border-collapse: collapse; text-align: left; }
+    th {
+      padding: 12px 16px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: #171813;
+      color: #a7aa91;
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+    td { padding: 14px 16px; border-bottom: 1px solid #30312b; color: #e4e1d7; font-size: 13px; line-height: 1.5; vertical-align: top; }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: #ffffff06; }
+    td:first-child { color: var(--accent); font-variant-numeric: tabular-nums; font-weight: 700; }
+    td:last-child, th:last-child { text-align: right; }
+    .play-button {
+      min-width: 72px;
+      min-height: 34px;
+      border: 1px solid #555744;
+      border-radius: 9px;
+      background: #24261d;
+      color: var(--accent);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .play-button:hover { border-color: var(--accent); background: #2b2e20; }
+    .play-button:focus-visible, a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+    .play-button.playing { background: var(--accent); color: #1b2010; }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+    .status { min-height: 20px; margin: 14px 2px 0; color: var(--muted); font-size: 12px; }
+    .error { color: #ff9a8b; }
+    .empty { padding: 34px 20px; color: var(--muted); text-align: center; }
+
+    @media (max-width: 560px) {
+      body { padding-inline: 12px; }
+      .topline { align-items: flex-start; flex-direction: column; }
+      h1 { margin-top: 26px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="library">
+    <header>
+      <div class="topline">
+        <p class="eyebrow">Track library</p>
+        <nav class="page-switch" aria-label="Pages">
+          <a href="./index.html">Quiz</a>
+          <a href="./tracks.html" aria-current="page">Track library</a>
+        </nav>
+      </div>
+      <h1>All listening tracks</h1>
+      <p class="subtitle">Review track details or play any audio directly.</p>
+    </header>
+
+    <section class="table-card" aria-label="Track list">
+      <div class="table-meta">
+        <span id="track-count">Loading tracks…</span>
+        <span>Philippine Indigenous Music</span>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Track No.</th>
+              <th scope="col">Group</th>
+              <th scope="col">Instrument</th>
+              <th scope="col">English Translation</th>
+              <th scope="col">Memory Trigger</th>
+              <th scope="col"><span class="visually-hidden">Play</span></th>
+            </tr>
+          </thead>
+          <tbody id="track-rows"></tbody>
+        </table>
+        <p class="empty" id="empty-state" hidden></p>
+      </div>
+    </section>
+    <p class="status" id="status" aria-live="polite"></p>
+    <audio id="audio" preload="none"></audio>
+  </main>
+
+  <script type="module">
+    import { loadTracks } from "./tracks-data.js";
+
+    const rows = document.querySelector("#track-rows");
+    const trackCount = document.querySelector("#track-count");
+    const emptyState = document.querySelector("#empty-state");
+    const status = document.querySelector("#status");
+    const audio = document.querySelector("#audio");
+    let activeButton = null;
+
+    function addCell(row, value) {
+      const cell = document.createElement("td");
+      cell.textContent = value || "—";
+      row.append(cell);
+    }
+
+    function resetActiveButton() {
+      if (!activeButton) return;
+      activeButton.textContent = "Play";
+      activeButton.classList.remove("playing");
+      activeButton.setAttribute("aria-label", `Play track ${activeButton.dataset.trackNumber}`);
+      activeButton = null;
+    }
+
+    function renderTracks(tracks) {
+      trackCount.textContent = `${tracks.length} tracks`;
+      rows.replaceChildren();
+
+      for (const track of tracks) {
+        const row = document.createElement("tr");
+        addCell(row, track["Track No."]);
+        addCell(row, track.Group);
+        addCell(row, track["Instrument / Song Title"]);
+        addCell(row, track["English Translation"]);
+        addCell(row, track["Memory Trigger"]);
+
+        const playCell = document.createElement("td");
+        const playButton = document.createElement("button");
+        playButton.className = "play-button";
+        playButton.type = "button";
+        playButton.textContent = "Play";
+        playButton.dataset.trackNumber = track["Track No."];
+        playButton.setAttribute("aria-label", `Play track ${track["Track No."]}`);
+        playCell.append(playButton);
+        row.append(playCell);
+        rows.append(row);
+      }
+
+      emptyState.hidden = tracks.length > 0;
+      emptyState.textContent = tracks.length ? "" : "No tracks found.";
+    }
+
+    rows.addEventListener("click", async event => {
+      const button = event.target.closest("button[data-track-number]");
+      if (!button) return;
+      status.textContent = "";
+      status.classList.remove("error");
+
+      if (activeButton === button && !audio.paused) {
+        audio.pause();
+        resetActiveButton();
+        return;
+      }
+
+      if (activeButton !== button) {
+        audio.pause();
+        resetActiveButton();
+        activeButton = button;
+        audio.src = `audio/${encodeURIComponent(button.dataset.trackNumber)}.mp3`;
+        audio.load();
+      }
+
+      try {
+        await audio.play();
+        button.textContent = "Pause";
+        button.classList.add("playing");
+        button.setAttribute("aria-label", `Pause track ${button.dataset.trackNumber}`);
+      } catch {
+        status.textContent = "Could not play this track. Check that the audio file is available.";
+        status.classList.add("error");
+        resetActiveButton();
+      }
+    });
+
+    audio.addEventListener("ended", resetActiveButton);
+    audio.addEventListener("error", () => {
+      status.textContent = "Could not load this track. Check that the audio file is available.";
+      status.classList.add("error");
+      resetActiveButton();
+    });
+
+    loadTracks()
+      .then(renderTracks)
+      .catch(error => {
+        trackCount.textContent = "Unable to load tracks";
+        emptyState.textContent = error.message;
+        emptyState.hidden = false;
+        status.textContent = error.message;
+        status.classList.add("error");
+      });
+  </script>
+</body>
+</html>

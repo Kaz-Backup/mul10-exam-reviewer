@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11120f">
+  <title>Indigenous Music — Listening Quiz</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #11120f;
+      color: #f3f0e8;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      --muted: #918f86;
+      --line: #34352f;
+      --panel: #1a1b17;
+      --accent: #d7ed82;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 28px 18px;
+      background:
+        radial-gradient(ellipse at 50% 0%, #27291d 0, transparent 48%),
+        #11120f;
+    }
+
+    button { font: inherit; }
+
+    .quiz-card {
+      width: min(100%, 560px);
+      padding: clamp(24px, 6vw, 42px);
+      border: 1px solid #393a32;
+      border-radius: 24px;
+      background: linear-gradient(145deg, #1d1e19, #181915 72%);
+      box-shadow: 0 28px 90px #0008, inset 0 1px #ffffff08;
+    }
+
+    .topline, .round-row, .navigation, .progress-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .eyebrow {
+      margin: 0;
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .round-pill {
+      padding: 7px 11px;
+      border: 1px solid #414238;
+      border-radius: 999px;
+      color: #d8d6cc;
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    h1 {
+      margin: 27px 0 6px;
+      font-size: clamp(25px, 6vw, 32px);
+      letter-spacing: -.045em;
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .page-switch { display: flex; gap: 8px; margin-top: 20px; }
+    .page-switch a {
+      padding: 8px 11px;
+      border: 1px solid #414239;
+      border-radius: 9px;
+      color: #c9c7bc;
+      font-size: 12px;
+      font-weight: 650;
+      text-decoration: none;
+    }
+    .page-switch a:hover { border-color: #777968; background: #25261f; }
+    .page-switch a[aria-current="page"] { border-color: #66694f; color: var(--accent); }
+
+    .progress-block { margin-top: 30px; }
+    .progress-label { margin-bottom: 10px; color: #c7c5ba; font-size: 12px; }
+    .progress-label span:last-child { color: var(--muted); }
+    .progress-track { height: 4px; overflow: hidden; border-radius: 4px; background: #383930; }
+    .progress-fill { width: 0; height: 100%; border-radius: inherit; background: var(--accent); transition: width .25s ease; }
+
+    .player {
+      margin-top: 26px;
+      padding: 23px;
+      border: 1px solid #35362f;
+      border-radius: 18px;
+      background: #151612;
+    }
+
+    .player-label {
+      display: block;
+      margin-bottom: 18px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .play-button {
+      display: flex;
+      width: 100%;
+      min-height: 66px;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      border: 0;
+      border-radius: 13px;
+      background: var(--accent);
+      color: #1b2010;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 750;
+      transition: background .15s, transform .15s;
+    }
+
+    .play-button:hover { background: #e4f5a1; }
+    .play-button:active { transform: scale(.99); }
+    .play-button:focus-visible, button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+    .play-icon { width: 20px; height: 20px; fill: currentColor; }
+
+    .study-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 13px; }
+    .secondary-button {
+      min-height: 43px;
+      border: 1px solid #414239;
+      border-radius: 11px;
+      background: #20211c;
+      color: #e4e1d7;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 650;
+      transition: border-color .15s, background .15s;
+    }
+    .secondary-button:hover { border-color: #777968; background: #282920; }
+
+    .reveal {
+      display: none;
+      margin-top: 13px;
+      padding: 15px 16px;
+      border: 1px solid #3c3e32;
+      border-radius: 12px;
+      background: #202119;
+    }
+    .reveal.visible { display: block; animation: appear .18s ease-out; }
+    @keyframes appear { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+    .reveal-label {
+      margin: 0 0 6px;
+      color: var(--accent);
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .reveal-content { margin: 0; color: #e9e6db; font-size: 14px; line-height: 1.55; }
+    .answer-grid { display: grid; gap: 12px; }
+    .answer-item + .answer-item { padding-top: 11px; border-top: 1px solid #393a31; }
+    .answer-item .reveal-label { color: #a7aa91; }
+    .answer-item .reveal-content { font-weight: 600; }
+
+    .navigation { gap: 12px; margin-top: 25px; }
+    .nav-button, .restart-button {
+      min-height: 43px;
+      border: 1px solid #414239;
+      border-radius: 11px;
+      background: transparent;
+      color: #e4e1d7;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: .07em;
+    }
+    .nav-button { min-width: 112px; padding: 0 15px; }
+    .nav-button:hover:not(:disabled), .restart-button:hover { background: #25261f; border-color: #777968; }
+    .nav-button:disabled { opacity: .35; cursor: not-allowed; }
+    .restart-button { padding: 0 15px; color: #c9c7bc; }
+
+    .status {
+      min-height: 18px;
+      margin: 16px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+    .error { color: #ff9a8b; }
+
+    @media (max-width: 420px) {
+      .quiz-card { padding: 23px 19px; border-radius: 19px; }
+      .player { padding: 18px; }
+      .nav-button { min-width: 84px; padding: 0 10px; }
+      .restart-button { padding: 0 10px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="quiz-card" aria-labelledby="page-title">
+    <header>
+      <div class="topline">
+        <p class="eyebrow">Listening practice</p>
+        <span class="round-pill" id="round-label">ROUND 1</span>
+      </div>
+      <h1 id="page-title">Philippine Indigenous Music</h1>
+      <p class="subtitle">Listen closely. Name what you hear.</p>
+      <nav class="page-switch" aria-label="Pages">
+        <a href="./index.html" aria-current="page">Quiz</a>
+        <a href="./tracks.html">Track library</a>
+      </nav>
+    </header>
+
+    <section class="progress-block" aria-label="Round progress">
+      <div class="progress-label">
+        <span id="track-count">Loading tracks…</span>
+        <span id="remaining-count"></span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-label="Tracks completed" aria-valuemin="0" aria-valuemax="39" aria-valuenow="0" id="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </section>
+
+    <section class="player" aria-label="Audio quiz">
+      <span class="player-label">Track <span id="position">1</span> · identify the sound</span>
+      <button class="play-button" id="play-button" type="button" disabled>
+        <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.8c0-.8.9-1.3 1.6-.9l10.1 6.2a1 1 0 0 1 0 1.7L9.6 19a1.1 1.1 0 0 1-1.6-.9V5.8Z"/></svg>
+        <span id="play-label">Loading audio…</span>
+      </button>
+      <audio id="audio" preload="none"></audio>
+      <div class="study-actions">
+        <button class="secondary-button" id="hint-button" type="button" aria-expanded="false">Hint</button>
+        <button class="secondary-button" id="answer-button" type="button" aria-expanded="false">Answer</button>
+      </div>
+      <div class="reveal" id="hint-panel" aria-live="polite">
+        <p class="reveal-label">Memory trigger</p>
+        <p class="reveal-content" id="hint-text"></p>
+      </div>
+      <div class="reveal" id="answer-panel" aria-live="polite">
+        <div class="answer-grid">
+          <div class="answer-item"><p class="reveal-label">Group</p><p class="reveal-content" id="answer-group"></p></div>
+          <div class="answer-item"><p class="reveal-label">Instrument / Song Title</p><p class="reveal-content" id="answer-title"></p></div>
+          <div class="answer-item"><p class="reveal-label">English Translation</p><p class="reveal-content" id="answer-translation"></p></div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="navigation" aria-label="Track navigation">
+      <button class="nav-button" id="prev-button" type="button" disabled>← PREV</button>
+      <button class="restart-button" id="restart-button" type="button">↻ NEW ROUND</button>
+      <button class="nav-button" id="next-button" type="button" disabled>NEXT →</button>
+    </nav>
+    <p class="status" id="status" aria-live="polite"></p>
+  </main>
+
+  <script type="module">
+    import { loadTracks } from "./tracks-data.js";
+
+    const audio = document.querySelector("#audio");
+    const playButton = document.querySelector("#play-button");
+    const playLabel = document.querySelector("#play-label");
+    const trackCount = document.querySelector("#track-count");
+    const progressFill = document.querySelector("#progress-fill");
+    const progressBar = document.querySelector("#progress-bar");
+    const status = document.querySelector("#status");
+    const hintPanel = document.querySelector("#hint-panel");
+    const answerPanel = document.querySelector("#answer-panel");
+    const hintButton = document.querySelector("#hint-button");
+    const answerButton = document.querySelector("#answer-button");
+
+    let tracks = [];
+    let order = [];
+    let position = 0;
+    let round = 1;
+
+    function shuffle(items) {
+      const shuffled = [...items];
+      for (let i = shuffled.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+      return shuffled;
+    }
+
+    function setReveal(panel, button, visible) {
+      panel.classList.toggle("visible", visible);
+      button.setAttribute("aria-expanded", String(visible));
+    }
+
+    function renderTrack() {
+      const track = tracks[order[position]];
+      if (!track) return;
+
+      audio.pause();
+      audio.currentTime = 0;
+      audio.src = `audio/${encodeURIComponent(track["Track No."])}.mp3`;
+      playLabel.textContent = "Play track";
+      playButton.disabled = false;
+      status.textContent = "";
+      status.classList.remove("error");
+      document.querySelector("#position").textContent = String(position + 1);
+      trackCount.textContent = `Track ${position + 1} of ${tracks.length}`;
+      document.querySelector("#remaining-count").textContent = `${tracks.length - position - 1} remaining`;
+      progressFill.style.width = `${((position + 1) / tracks.length) * 100}%`;
+      progressBar.setAttribute("aria-valuemax", String(tracks.length));
+      progressBar.setAttribute("aria-valuenow", String(position + 1));
+      document.querySelector("#prev-button").disabled = position === 0;
+      document.querySelector("#next-button").disabled = position === tracks.length - 1;
+      setReveal(hintPanel, hintButton, false);
+      setReveal(answerPanel, answerButton, false);
+      document.querySelector("#hint-text").textContent = track["Memory Trigger"] || "No memory trigger provided.";
+      document.querySelector("#answer-group").textContent = track.Group || "—";
+      document.querySelector("#answer-title").textContent = track["Instrument / Song Title"] || "—";
+      document.querySelector("#answer-translation").textContent = track["English Translation"] || "—";
+    }
+
+    function startRound() {
+      order = shuffle(tracks.map((_, index) => index));
+      position = 0;
+      round += 1;
+      document.querySelector("#round-label").textContent = `ROUND ${round}`;
+      renderTrack();
+    }
+
+    playButton.addEventListener("click", async () => {
+      if (audio.paused) {
+        try {
+          await audio.play();
+          playLabel.textContent = "Pause track";
+        } catch {
+          status.textContent = "Could not play this track. Check that the audio file is available.";
+          status.classList.add("error");
+        }
+      } else {
+        audio.pause();
+        playLabel.textContent = "Play track";
+      }
+    });
+
+    audio.addEventListener("ended", () => { playLabel.textContent = "Play track"; });
+    audio.addEventListener("error", () => {
+      status.textContent = "Could not load this track. Check that the audio file is available.";
+      status.classList.add("error");
+      playLabel.textContent = "Play track";
+    });
+
+    hintButton.addEventListener("click", () => {
+      const visible = !hintPanel.classList.contains("visible");
+      setReveal(hintPanel, hintButton, visible);
+    });
+    answerButton.addEventListener("click", () => {
+      const visible = !answerPanel.classList.contains("visible");
+      setReveal(answerPanel, answerButton, visible);
+    });
+    document.querySelector("#prev-button").addEventListener("click", () => {
+      if (position > 0) { position -= 1; renderTrack(); }
+    });
+    document.querySelector("#next-button").addEventListener("click", () => {
+      if (position < tracks.length - 1) { position += 1; renderTrack(); }
+    });
+    document.querySelector("#restart-button").addEventListener("click", startRound);
+
+    loadTracks()
+      .then(loadedTracks => {
+        tracks = loadedTracks;
+        round = 0;
+        startRound();
+      })
+      .catch(error => {
+        playButton.disabled = true;
+        playLabel.textContent = "Tracks unavailable";
+        trackCount.textContent = "Unable to start quiz";
+        status.textContent = error.message;
+        status.classList.add("error");
+      });
+  </script>
+</body>
+</html>

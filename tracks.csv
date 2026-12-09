@@ -1,0 +1,40 @@
+Track No.,Group,Instrument / Song Title,English Translation,Type,Classification/s,Descriptions,Memory Trigger
+1,MAGUINDANAON,palabunibunyan,kulintang ensemble,Ensemble,Idiophone (mostly),"metallic ensemble, 1-2-3&-4 steady beat",kulintang ensemble 1-2-3&4
+2,MAGUINDANAON,kulintang,row of eight knobbed / bossed gongs,Instrument,Idiophone,"metallic, small gong","kulintang solo, graced"
+3,MAGUINDANAON,agong,big wide-rimmed high-knobbed/bossed gongs,Instrument,Idiophone,"metallic, dry+wet resonance",dry+wet gong
+4,MAGUINDANAON,gandingan,set of four narrow rimmed low knobbed/bossed gongs,Instrument,Idiophone,"reverby, light",like a steel pan
+5,MAGUINDANAON,babandir,narrow rimmed low knobbed/bossed gongs,Instrument,Idiophone,"medium thin hollow metal, repeating",bell -> bandilyo -> babandir
+6,MAGUINDANAON,dabakan,single headed goblet shaped drum,Instrument,Membranophone,"membranic perc, shallow but low freq",da-daba-daba-daba-da-daba-da
+7,MARANAO,bonibonyan,kulintang ensemble,Ensemble,Idiophone (mostly),"metallic ensemble, rapid perc","kulintang ensemble, fast"
+8,TAUSUG ,kulintangan ensemble,kulintangan ensemble,Ensemble,Idiophone (mostly),"metallic ensemble, sparse","kulintang ensemble, sparse"
+9,YAKAN,tangunggu,bossed gongs,Ensemble,Idiophone (mostly),"metallic ensemble, fast steady perc","kulintang ensemble, fast & steady"
+10,MAGUINDANAON,palendag,bamboo lip valley flute,Instrument,Aeorophone,like a human voice,jumpy melody -> lundag -> palendag
+11,MARANAO,insi,ring flute,Instrument,Aeorophone,raspy/overtone-y,raspy -> not clean -> NC -> insi
+12,TAUSUG ,saunay,single reed aerophone,Instrument,Aeorophone,very thin sound,lamok? so night -> saunay
+13,TAUSUG ,suling,ring flute,Instrument,Aeorophone,like a rooster,manok -> silingan -> suling
+14,MAGUINDANAON,kutyapi,two stringed lute,Instrument,Chordophone,kleng-klang sound,sitar -> na-sita kasi nangutya -> kutyapi
+15,MARANAO ,kobing (or subing),bamboo jaw’s harp,Instrument,Idiophone,do-wa-wa sound,kobing (recognizable sound)
+16,TAUSUG ,gabbang,bamboo xylophone w/ biola / biyula,Instrument,Idiophone,"resonant wood, moderate speed, tong-tong sound",xylo scaled or with viola
+17,YAKAN ,gabbang,bamboo xylophone,Instrument,Idiophone,"resonant wood, light, fast",xylo fast -> paspas magyakan hin pa-xylo (says apologies fast) -> yakan
+18,MAGUNDANAON,luntang,hanging logs,Instrument,Idiophone,"resonant wood, fast, tang-tang sound",lunTANG (tang tang tang)
+19,MARANAO ,tagutok,bamboo scraper,Instrument,Idiophone,"wood scrape-y sound, with wood percs",taguto (lizard) -> tagutok
+20,MAGUINDANAON,Rajah Indarapatra,epic chant,Vocal,,,male chant -> rajah
+21,MARANAO ,bayok,"lyric song, excerpt",Vocal,,pedal notes with intermediary grace notes,not really straight tone -> bayot -> bayok
+22,TAUSUG ,luguh maulud,"song cycle of life of Prophet Muhammad, excerpt",Vocal,,full of trills and vibratos,wavy -> ulod (worm) -> luguh maulud
+23,TAUSUG ,pangadji,"Koran reading, excerpt",Vocal,,group pasyon-like,pangadi (prayer) -> pangadji
+24,TAUSUG ,langan bata bata,"lullaby, excerpt",Vocal,,,may bata -> langan bata-bata
+25,TAUSUG ,pagsindil,"song debate, excerpt","Vocal, accompanied",,song with gongs+bowed accompaniment,"song,gong,bow"
+26,SAMAL,ambo ambo,lullaby,Vocal,,"syllabic, repeated words","""ambo ambo situay"" -> ambo ambo"
+27,SAMAL,puk lara,children’s game song,Vocal,,group singing,"""mata... buwaya... puk lara"" -> puk lara"
+28,SAMAL,leleng,modern song,"Vocal, accompanied",,"analogous to modern ""Baleleng""",(ba)leleng
+29,MANOBO ,ahong,bossed gongs,Instrument,Idiophone,"metallic, moderately fast steady beat using a gong","gong solo, moderately fast"
+30,BAGOBO ,kulintang,bossed gongs,Ensemble,Idiophone,"metallic, generally higher pitched instruments",kulintang ensemble but higher pitched
+31,T’BOLI ,blowon slagi (or blowon sagi),bossed gongs,Instrument,Idiophone,"metallic, fast, light","like a steel pan, but faster"
+32,TIRURAY ,agung,bossed gongs,Instrument,Idiophone,"metallic, fast, muffled recording",gong muffled recording
+33,T’BOLI ,kumbing,bamboo jaw’s harp,Instrument,Idiophone,de-we-wo sound,kobing but like a kambing -> kumbing
+34,MANOBO ,togo,bamboo polycordal zither,Instrument,Chordophone,tighter/thicker plucked sound,to-go-go -> togo
+35,T’BOLI ,sludoy,bamboo polycordal zither,Instrument,Chordophone,low freq thick plucked,tu-tu-tu-tu-tu 
+36,TIRURAY ,tugo,bamboo polycordal zither,Instrument,Chordophone,tight plucked sound,tu-tugudu-tu-tugudu -> tugo
+37,T’BOLI ,hegelong,two-stringed lute,Instrument,Chordophone,two stringed but one is same note,hegemonic note played for long -> hegelong
+38,MANOBO ,song accompanied by togo,bamboo polycordal zither,"Vocal, accompanied",Chordophone,,togo with vocals
+39,T’BOLI ,“Lingon Tudbulul Ukol”,"epic chant, excerpt",Vocal,,,"mostly ""o"" or ""u"" sound -> lingon tudbulul ukol"
